@@ -5,33 +5,36 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import edu.ucne.james_depena_ap2_p1.presentation.edit.EditEntityScreen
-import edu.ucne.james_depena_ap2_p1.presentation.list.ListEntityScreen
+import edu.ucne.james_depena_ap2_p1.presentation.edit.EditScreen
+import edu.ucne.james_depena_ap2_p1.presentation.list.ListScreen
 
 @Composable
-fun NavHost(
+fun NavHost (
     navController: NavHostController = rememberNavController()
 ) {
     NavHost(
         navController = navController,
-        startDestination = "entity_list"
+        startDestination = Screen.BorrameList
     ) {
-        composable("entity_list") {
-            ListEntityScreen(
-                onAddEntity = {
-                    navController.navigate("entity_form(0)")
+        composable<Screen.BorrameList> {
+            ListScreen(
+                onNew = {
+                    navController.navigate(Screen.BorrameForm(0))
                 },
                 onNavigateToEdit = { id ->
-                    navController.navigate("entity_form(id)")
+                    navController.navigate(Screen.BorrameForm(id))
+                },
+                onAddBorrame = {
+                    navController.navigate(Screen.BorrameForm(0))
                 }
             )
         }
 
-        composable("entity_form") {
-            EditEntityScreen(
+        composable<Screen.BorrameForm> {
+            EditScreen(
                 onBack = {
-                    navController.navigate("entity_list") {
-                        popUpTo("entity_list") {
+                    navController.navigate(Screen.BorrameList) {
+                        popUpTo(Screen.BorrameList) {
                             inclusive = true
                         }
                     }
